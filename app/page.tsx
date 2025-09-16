@@ -1,103 +1,154 @@
 import Image from "next/image";
+import Sidebar from "./components/sidebar";
+import Header from "./components/header";
+import Footer from "./components/footer";
+import TextType from "./components/TextType/TextType";
+import SpotlightCard from "./components/SpotlightCard/SpotlightCard";
+import BlurText from "./components/BlurText/BlurText";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+    
+    <main>
+      <Sidebar />
+      <Header/>
+        <section id="introduction" className="introduction">
+            <div className="wrapper">
+              <TextType 
+                text={["Op deze website kan je zien over de school roosters van de eerste jaars, tweede jaars vakken, school periodes en hoelang de opleiding duurt"]}
+                typingSpeed={100}
+                pauseDuration={500}
+                showCursor={true}
+                cursorCharacter="|"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+            </div>
+        </section>
+
+        <section id="subjects" className="subjects">
+            <div className="wrapper">
+                <div className="tekst">
+                    <h2>Jaar 1</h2>
+                </div>
+                <div className="grid-container">
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Nederlands</h2>
+                    <p>We krijgen een uur per week Nederlands les.
+                    Hierbij moet je opdrachten maken en toetsen.</p>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Engels</h2>
+                    <p>We krijgen een uur per week Engels les.<br/> Hierbij moet je opdrachten maken en toetsen.</p>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Rekenen</h2>
+                    <p>We krijgen een uur per week Rekenen/ Hierbij moet je opdrachten en toetsen maken.</p>                    
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Div</h2>
+                    <p>Je krijgt 2 uur per week Div.<br/> Div staat voor digitale vaardigheden. Hierbij ga je leren hoe je met Word, Powerpiont, enz moet werken. Je krijgt opdrachten en projecten die je moet maken.</p>
+                    </SpotlightCard>
+                    
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Web</h2>
+                    <p>Bij dit vak ga je websites maken en leer je over hoe je websites opbouwd en maakt. Hierbij leer je over verschillende talen. Denk aan Html, Css en Javascript.</p>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Native</h2>
+                    <p>Bij dit vak leer je hoe je moet programmeren. Je leert hierbij verschillende talen zoals Python, C#.</p>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Pra</h2>
+                    <p>Bij dit vak maak je projecten met klasgenoten of in je eentje. Hierbij komt de thoerie die je heb geleerd bij web en native van pas.</p>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Pro</h2>
+                    <p>Bij dit vak leer je hoe je met mensen moet samenwerken, leer je de voorbereiding van het programmeren. Dus denk aan schetsen maken, plannen maken hoe je het gaat aanpakken. </p>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Mtg</h2>
+                    <p>Mtg staat voor mentor gesprek hierbij heb je een gesprek met je mentor. Bijvoorbeeld hoe het met je gaat of alles op school goed gaat enz.</p>
+                    </SpotlightCard>
+                    
+                    <SpotlightCard className="custom-spotlight-card" spotlightColor="rgba(0, 229, 255, 0.2)">
+                    <h2>Mtu</h2>
+                    <p>Bij dit vak vertelt je mentor over de belangrijke dingen. Bijvoorbeeld wanneer de toetsweek er aankomt. Hierbij moet je ook opdrachten maken. Dit heet Loopbaanoriëntatie en begeleiding.</p>
+                    </SpotlightCard>
+                </div>
+            </div>
+        </section>
+
+        <section className="school-schedule" id="school-schedule">
+            <div className="wrapper">
+                <div className="grid-container-schedule">
+                    <div className="school-tekst">
+                        <h2>School rooster 1ste jaar</h2>
+                        <div className="school-tekst-2">
+                            <h2>School rooster 2de jaar</h2>
+                        </div>
+                    </div>
+                    <div className="schedule-main">
+                        <div className="schedule">
+                            <Image src="/img/rooster.png" alt="Foto rooster" height="560" width="630" className="photo" />
+                        </div>
+                        <div className="schedule">
+                            <Image src="/img/rooster2.png" alt="Foto rooster" height="560" width="630" className="photo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section className="school-periods" id="school-periods">
+            <div className="wrapper-space-left-right">
+                <h2>School periodes</h2>
+                <BlurText
+                    text="De opleiding is in verschillende jaren opgedeeld, De opleiding bestaat uit 4 jaar, De jaren zijn in blokken opgedeeld. Één blok bestaat uit een half jaar." 
+                    delay={150}
+                    animateBy="words"
+                    direction="top"
+                    className="text-2xl mb-8 blur-text-custom"  
+                />
+
+                <BlurText
+                    text="De eerste 3 blokken (A, B, C) dan krijg je les op school. Blok D is een half jaar stage en blok E en F heb je ook les op school. Het laaste jaar is de eindstage." 
+                    delay={150}
+                    animateBy="words"
+                    direction="top"
+                    className="text-2xl mb-8 blur-text-custom"
+                />
+                
+                <Image src="/img/blokken.png" alt="foto blokken" height={"655"} width={"1200"} className="photo" />
+            </div>
+        </section>
+
+        <section className="accelerated-trajectory" id="accelerated-trajectory">
+            <div className="wrapper">
+                <h2>Versneld traject</h2>
+                <h6>Als je al ervaring hebt met programmeren of als je het snel onder de knie hebt. Dan kan je over de opleiding 3 jaar doen inplaats van 4 jaar.</h6>
+            </div>
+            
+        </section>
+
+        <section className="about-me" id="about-me">
+            <div className="wrapper">
+                <h2>Mijn mening over de opleiding</h2>
+                <BlurText
+                    text="Ik zit nu momenteel in het tweede jaar van de opleiding. Ik vind de opleiding leuk omdat, je kan alles maken wat je wilt, je gaat samen werken met klasgenoten aan projecten. Je hebt zeker doorzettings vermogen nodig omdat, je gaat veel foutmeldingen krijgen. Maar, als het uiteindelijk lukt dan is het leuk! " 
+                    delay={150}
+                    animateBy="words"
+                    direction="top"
+                    className="text-2xl mb-8 blur-text-custom"
+                    
+                />
+            </div>
+        </section>
+        <Footer/>
+    </main>
   );
 }
